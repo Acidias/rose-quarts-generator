@@ -1,24 +1,41 @@
 import React from 'react';
-import logo from './logo.svg';
+import { Controls } from './components/Controls';
+import { Canvas } from './components/Canvas';
+import { usePolygonGenerator } from './hooks/usePolygonGenerator';
 import './App.css';
 
 function App() {
+  const {
+    settings,
+    currentPalette,
+    points,
+    triangles,
+    time,
+    isAnimating,
+    canvasSize,
+    handleSettingsChange,
+    handlePaletteChange,
+    handleGenerate
+  } = usePolygonGenerator();
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Controls
+        settings={settings}
+        onSettingsChange={handleSettingsChange}
+        currentPalette={currentPalette}
+        onPaletteChange={handlePaletteChange}
+        onGenerate={handleGenerate}
+      />
+      <Canvas
+        width={canvasSize.width}
+        height={canvasSize.height}
+        settings={settings}
+        points={points}
+        triangles={triangles}
+        isAnimating={isAnimating}
+        time={time}
+      />
     </div>
   );
 }

@@ -1,46 +1,140 @@
-# Getting Started with Create React App
+# Rose Quartz Polygon Generator
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A beautiful, highly optimized React application that generates triangulated polygon patterns with customizable settings and real-time animation.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Real-time Pattern Generation**: Create beautiful triangulated patterns with customizable grid density and displacement
+- **Color Palettes**: Choose from 4 beautiful color palettes (Rose Quartz, Sage Green, Lavender, Ocean Blue)
+- **Live Controls**: Adjust grid density, displacement, color variation, edge softness, and animation speed
+- **Smooth Animation**: Real-time animation with customizable flow speed
+- **Export Functionality**: Export your generated patterns as PNG images
+- **Responsive Design**: Works perfectly on desktop and mobile devices
+- **High Performance**: Optimized rendering with efficient algorithms and memoization
 
-### `npm start`
+## Technology Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- **React 18** with TypeScript
+- **Canvas API** for high-performance rendering
+- **Custom Hooks** for state management and optimization
+- **CSS3** with modern design patterns
+- **Responsive Design** with mobile-first approach
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Key Optimizations
 
-### `npm test`
+1. **Memoized Components**: All components use React.memo and useMemo for optimal re-rendering
+2. **Efficient Canvas Rendering**: Custom hook for optimized canvas operations
+3. **Debounced Resize**: Smooth window resize handling
+4. **Precomputed Values**: Random values and colors are precomputed for better performance
+5. **Limited Triangle Count**: Maximum 400 triangles to ensure smooth performance
+6. **RequestAnimationFrame**: Smooth 60fps animations
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting Started
 
-### `npm run build`
+### Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js 16+ 
+- npm or yarn
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd rose-quartz-generator
+```
 
-### `npm run eject`
+2. Install dependencies:
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+3. Start the development server:
+```bash
+npm start
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Available Scripts
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+- `npm start` - Runs the app in development mode
+- `npm run build` - Builds the app for production
+- `npm test` - Launches the test runner
+- `npm run eject` - Ejects from Create React App (one-way operation)
 
-## Learn More
+## Usage
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Controls
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- **Grid Density**: Controls the number of triangles (4-10)
+- **Displacement**: Controls the randomness of point positions (5-80)
+- **Color Variation**: Controls color mixing within the palette (10-100%)
+- **Edge Softness**: Controls the blur effect on triangle edges (0-10px)
+- **Animation Flow**: Controls the animation speed (0-100%)
+
+### Color Palettes
+
+- **Rose Quartz**: Soft pink and rose tones
+- **Sage Green**: Calming green and sage tones
+- **Lavender**: Beautiful purple and lavender tones
+- **Ocean Blue**: Serene blue and ocean tones
+
+### Export
+
+Click the "Export PNG" button to download your generated pattern as a high-quality PNG image.
+
+## Project Structure
+
+```
+src/
+├── components/          # React components
+│   ├── Canvas.tsx      # Canvas rendering component
+│   ├── Controls.tsx    # Main controls component
+│   ├── ControlSlider.tsx # Reusable slider component
+│   ├── ColorPalette.tsx # Color palette display
+│   └── PresetButtons.tsx # Preset selection buttons
+├── hooks/              # Custom React hooks
+│   ├── useCanvasRenderer.ts # Canvas rendering logic
+│   └── usePolygonGenerator.ts # Main state management
+├── types/              # TypeScript type definitions
+│   └── index.ts
+├── utils/              # Utility functions
+│   ├── meshGenerator.ts # Mesh generation algorithms
+│   └── palettes.ts     # Color palette definitions
+├── App.tsx             # Main application component
+├── App.css             # Main styles
+└── index.tsx           # Application entry point
+```
+
+## Performance Features
+
+- **Efficient Mesh Generation**: Optimized algorithms for triangle generation
+- **Canvas Optimization**: High-performance canvas rendering with proper scaling
+- **Memory Management**: Proper cleanup of animation frames and event listeners
+- **Responsive Canvas**: Automatic canvas resizing with proper pixel ratio handling
+
+## Browser Support
+
+- Chrome 90+
+- Firefox 88+
+- Safari 14+
+- Edge 90+
+
+## License
+
+This project is open source and available under the MIT License.
+
+## Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## Acknowledgments
+
+- Inspired by modern design patterns and geometric art
+- Built with performance and user experience in mind
+- Uses modern React patterns and TypeScript for type safety
