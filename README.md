@@ -28,19 +28,22 @@ A beautiful, interactive web application that generates stunning rose quartz-ins
 - **Edge Softness** (0-10px) - Adds blur effects to triangle edges
 - **Animation Flow** (0-100%) - Controls animation speed and intensity
 
-## 🎬 Video Export
+## 🎬 Video Generation
 
-- **WebM Format** - High-quality, small file sizes
-- **5-Second Clips** - Perfect for sharing on social media
-- **30 FPS Recording** - Smooth animation capture
-- **Automatic Download** - Files saved with timestamp
+- **Server-Side Rendering** - Generates videos without browser rendering
+- **MP4 Format** - High-quality, optimized file sizes
+- **Programmatic Animation** - Creates smooth 30fps animations
+- **Custom Duration** - Generate 5-second clips or longer
+- **Background Processing** - No browser slowdown during generation
 
 ## 🛠️ Technology Stack
 
 - **React 18** - Modern React with hooks and functional components
 - **TypeScript** - Type-safe development
 - **Canvas API** - High-performance 2D rendering
-- **MediaRecorder API** - Browser-native video recording
+- **Node.js Canvas** - Server-side image generation
+- **FFmpeg** - Video encoding and compression
+- **Express.js** - Backend API for video generation
 - **CSS3** - Modern styling with gradients and animations
 
 ## 📦 Installation
@@ -55,16 +58,25 @@ cd rose-quartz-generator
 # Install dependencies
 npm install
 
-# Start the development server
+# Start development (React + Server)
+npm run dev
+
+# Or start just the React app
 npm start
+
+# Or start just the server
+npm run server
 ```
 
 ## 🚀 Usage
 
 1. **Generate Patterns**: Adjust the controls to your liking, then click "Generate Pattern"
 2. **Animate**: Set "Animation Flow" above 0% to see the pattern come to life
-3. **Export**: Use "Export PNG" for static images or "Export Video" for animated clips
-4. **Share**: Download your creations and share them with the world!
+3. **Export**: Use "Export PNG" for static images or "Generate Video" for animated clips
+4. **Video Generation**: Click "Generate Video" to create a 5-second MP4 animation
+5. **Share**: Download your creations and share them with the world!
+
+**Note**: Video generation requires the server to be running (`npm run dev` or `npm run server`).
 
 ## 🎯 Browser Support
 

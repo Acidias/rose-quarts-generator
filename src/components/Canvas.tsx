@@ -10,6 +10,7 @@ interface CanvasProps {
   triangles: Triangle[];
   isAnimating: boolean;
   time: number;
+  currentPalette?: string;
 }
 
 export const Canvas: React.FC<CanvasProps> = React.memo(({
@@ -19,7 +20,8 @@ export const Canvas: React.FC<CanvasProps> = React.memo(({
   points,
   triangles,
   isAnimating,
-  time
+  time,
+  currentPalette = 'rose'
 }) => {
   const canvasRef = useCanvasRenderer({
     width,
@@ -33,9 +35,8 @@ export const Canvas: React.FC<CanvasProps> = React.memo(({
   
   const resizeTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
   const lastSizeRef = useRef({ width: 0, height: 0 });
-  const [isRecording, setIsRecording] = useState(false);
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  const recordedChunksRef = useRef<Blob[]>([]);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [generationProgress, setGenerationProgress] = useState(0);
 
   const handleExport = useCallback(() => {
     const canvas = canvasRef.current;
@@ -60,75 +61,76 @@ export const Canvas: React.FC<CanvasProps> = React.memo(({
     link.click();
   }, [canvasRef]);
 
-  const handleExportVideo = useCallback(async () => {
-    const canvas = canvasRef.current;
-    if (!canvas || isRecording) return;
-
-    // Check if MediaRecorder is supported
-    if (!window.MediaRecorder) {
-      alert('Video recording is not supported in this browser. Please use a modern browser like Chrome, Firefox, or Safari.');
-      return;
-    }
+  const handleGenerateVideo = useCallback(async () => {
+    if (isGenerating) return;
 
     try {
-      setIsRecording(true);
-      recordedChunksRef.current = [];
+      setIsGenerating(true);
+      setGenerationProgress(0);
 
-      // Create a stream from the canvas
-      const stream = canvas.captureStream(30); // 30 FPS
-      
-      // Try different MIME types for better browser compatibility
-      let mimeType = 'video/webm;codecs=vp9';
-      if (!MediaRecorder.isTypeSupported(mimeType)) {
-        mimeType = 'video/webm;codecs=vp8';
+      // Get the actual canvas dimensions
+      const canvas = canvasRef.current;
+      if (!canvas) {
+        throw new Error('Canvas not found');
       }
-      if (!MediaRecorder.isTypeSupported(mimeType)) {
-        mimeType = 'video/webm';
+
+      // Get current palette from the app state - we need to pass this from the parent component
+      // For now, we'll use the settings to determine which palette to use
+      const currentPalette = 'rose'; // TODO: Get this from the actual palette state
+
+      const response = await fetch('http://localhost:3001/api/generate-video', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          settings,
+          palette: currentPalette,
+          duration: 5, // 5 seconds
+          fps: 30,
+          width: canvas.width,
+          height: canvas.height
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
-      if (!MediaRecorder.isTypeSupported(mimeType)) {
-        alert('WebM video recording is not supported in this browser.');
-        setIsRecording(false);
-        return;
-      }
-      
-      // Create MediaRecorder with WebM format
-      const mediaRecorder = new MediaRecorder(stream, { mimeType });
-      
-      mediaRecorderRef.current = mediaRecorder;
 
-      mediaRecorder.ondataavailable = (event) => {
-        if (event.data.size > 0) {
-          recordedChunksRef.current.push(event.data);
-        }
-      };
+      // Get the filename from the response headers
+      const contentDisposition = response.headers.get('content-disposition');
+      const filename = contentDisposition 
+        ? contentDisposition.split('filename=')[1]?.replace(/"/g, '') 
+        : `rose-quartz-animation-${Date.now()}.mp4`;
 
-      mediaRecorder.onstop = () => {
-        const blob = new Blob(recordedChunksRef.current, { type: mimeType });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.download = `rose-quartz-animation-${Date.now()}.webm`;
-        link.href = url;
-        link.click();
-        URL.revokeObjectURL(url);
-        setIsRecording(false);
-      };
-
-      // Start recording
-      mediaRecorder.start();
+      // Create blob from response
+      const blob = await response.blob();
       
-      // Stop recording after 5 seconds
+      // Create download link
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+
+      setGenerationProgress(100);
+      
+      // Reset after a short delay
       setTimeout(() => {
-        if (mediaRecorder.state === 'recording') {
-          mediaRecorder.stop();
-        }
-      }, 5000);
+        setIsGenerating(false);
+        setGenerationProgress(0);
+      }, 2000);
 
     } catch (error) {
-      console.error('Failed to record video:', error);
-      alert('Failed to record video. Please try again.');
-      setIsRecording(false);
+      console.error('Failed to generate video:', error);
+      alert('Failed to generate video. Please make sure the server is running.');
+      setIsGenerating(false);
+      setGenerationProgress(0);
     }
-  }, [canvasRef, isRecording]);
+  }, [settings, width, height, isGenerating]);
 
   // Optimized canvas resize with debouncing
   useEffect(() => {
@@ -210,8 +212,8 @@ export const Canvas: React.FC<CanvasProps> = React.memo(({
         <button className="export-btn" onClick={handleExport}>
           Export PNG
         </button>
-        <button className="export-btn" onClick={handleExportVideo} disabled={isRecording}>
-          {isRecording ? 'Recording...' : 'Export Video'}
+        <button className="export-btn" onClick={handleGenerateVideo} disabled={isGenerating}>
+          {isGenerating ? 'Generating...' : 'Generate Video'}
         </button>
       </div>
     </div>
